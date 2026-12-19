@@ -85,10 +85,44 @@
       width: 100% !important;
       max-width: 100% !important;
       height: auto !important;
-      aspect-ratio: auto !important; /* 解除 16:9 限制，讓高度隨直立畫面自然伸展 */
+      aspect-ratio: auto !important;
       display: block;
       margin: 0 auto;
       background-color: transparent;
+    }
+
+    /* ======= 特攝演員冷白肌實證網格 ======= */
+    .toku-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    .toku-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .toku-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: top;
+      margin: 0 auto 8px;
+      border-radius: 4px;
+    }
+    .toku-card p {
+      font-size: 0.85em;
+      color: #333;
+      margin: 0;
+      line-height: 1.5;
+      font-weight: bold;
     }
 
     /* ======= 目錄專屬導航樣式 ======= */
@@ -233,12 +267,11 @@
     a.yt-link,
     a.yt-link:link,
     a.yt-link:visited {
-      color: #2980b9 !important; /* 標準藍色（若喜歡原生網頁藍可改用 #0000ee） */
+      color: #2980b9 !important;
       text-decoration: none;
       font-weight: bold;
     }
 
-    /* 滑鼠懸停時保持藍色並出現底線 */
     a.yt-link:hover {
       color: #2980b9 !important;
       text-decoration: underline;
@@ -315,7 +348,7 @@
     <li>
       <a href="#section3">三、 東亞的相反邏輯：越白越好</a>
       <ul>
-        <li><a href="#section3-1">3.1 東亞社會的「白皙即階級」審美偏好</a></li>
+        <li><a href="#section3-1">3.1 東亞社會的「白皙即階級」審美偏好（含特攝演員冷白肌實證圖集）</a></li>
         <li><a href="#section3-2">3.2 演算法盲測審計：無提示詞下的「觀音菩薩」預設著色劑穿幫現場</a></li>
         <li><a href="#section3-3">3.3 歷史底層 Data 考據：原始印度男身觀音的「膚色反轉」視覺對抗</a></li>
       </ul>
@@ -365,7 +398,7 @@
 <h2 id="section1">一、 生理硬體明明很白，為何我們被稱為「黃種人」？——一場歷史與人種色碼的洗產地騙局</h2>
 <div class="case">
   <p>
-    在日常觀察與常規生理硬體中，多數東亞人的膚色其實非常白皙，接近象牙色、米色或淺膚色。正如當代大眾利用 AIGC 盲測生成東亞古裝神仙或動漫女性時，系統在完全不限制外貌提示的情況下，100% 預設吐出來的都是極致粉白、毫無瑕疵的皮膚（如本網頁第三章下方的 AI 盲測影片所示）。
+    在日常觀察與常規生理硬體中，多數東亞人的膚色其實非常白皙，接近象牙色、米色或淺膚色。正如當代大眾利用 AIGC 盲測生成東亞古裝神仙或動漫女性時，系統在完全不限制外貌提示的情況下，預設吐出來的多半是極致粉白、毫無瑕疵的皮膚（如本網頁第三章下方的 AI 盲測影片所示）。
   </p>
   <p>
     既然生理事實如此白皙，<strong>控制我們大腦、讓我們從小到大自認是「黃皮膚」的思想鋼印，到底是怎麼被編譯進來的？這本質上是一場由近代西方中心主義所主導的「政治性美學閹割」。</strong>
@@ -373,7 +406,7 @@
   <ul>
     <li>
       <strong>18 世紀以前的真實 Data：</strong><br>
-      在早期西方地理大發現與文化交流的文獻中，來到東亞的旅行者、商人和傳教士（如馬可波羅、利瑪竇等），在他們的航海日誌和報告裡，對中國人和日本人的膚色描述清一色是 <strong>"White"（白色的）</strong>，甚至直言東亞人的白皙程度與歐洲人在生理上毫無二致。
+      在早期西方地理大發現與文化交流的文獻中，來到東亞的旅行者、商人和傳教士（如馬可波羅、利瑪竇等），在他們的航海日誌和報告裡，對中國人和日本人的膚色描述多半是 <strong>"White"（白色的）</strong>，甚至直言東亞人的白皙程度與歐洲人在生理上毫無二致。
     </li>
     <li>
       <strong>西方強權的「強制 Override」：</strong><br>
@@ -418,7 +451,6 @@
     <li>海灘與比基尼文化帶來的日曬形象</li>
   </ul>
 
-  <!-- 三位歐美模特兒並列展示網格：自適應 1 至 3 欄 -->
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 20px 0; align-items: start;">
     <div style="text-align: center;">
       <img loading="lazy" src="katya_clover.jpg" alt="俄羅斯模特兒 Katya Clover 小麥色膚色" style="width: 100%; max-width: 360px; height: auto; border-radius: 4px; display: block; margin: 0 auto;">
@@ -447,7 +479,6 @@
 
 <h2 id="section3">三、 東亞的相反邏輯：越白越好</h2>
 <div class="case">
-  <!-- 3.1 子標題 -->
   <h3 id="section3-1">3.1 東亞社會的「白皙即階級」審美偏好</h3>
   <p>
     在東亞文化中，審美標準長期走向與西方「小麥色度假風」截然相反的極端維度：
@@ -469,28 +500,10 @@
       <strong>影視工業的「防曬與打光工程」：</strong>現代橫店影視城與東亞各國電視台，棚內攝影燈光與後期調色（Color Grading）的核心任務就是「去黃提亮」，打造冷白皮與通透感；一旦演員在鏡頭前泛黃暗沉，便會被觀眾批判為「死亡打光」、「氣色不佳」。
     </li>
     <li>
-      <strong>AIGC 演算法的無意識出賣（大數據盲測實證）：</strong>當使用者在大模型（如 Midjourney、SuperGrok）中輸入中性的中國古裝關鍵詞（例如「Chinese ancient fairy / immortal」），即使<strong>完全不輸入任何關於膚色的提示詞（未加入 pale skin 或 white skin）</strong>，演算法 100% 預設吐出的依然是膚若凝脂、白皙通透的古裝帥哥與美女。演算法的大數據權重直接反映了人類集體潛意識：在東亞的審美神經網絡中，「美麗與神聖」從未與蠟黃產生過任何交集。
+      <strong>AIGC 演算法的無意識出賣（大數據盲測實證）：</strong>當使用者在大模型（如 Midjourney、SuperGrok）中輸入中性的中國古裝關鍵詞（例如「Chinese ancient fairy / immortal」），即使<strong>完全不輸入任何關於膚色的提示詞（未加入 pale skin 或 white skin）</strong>，演算法多數情況下預設吐出的依然是膚若凝脂、白皙通透的古裝帥哥與美女。演算法的大數據權重直接反映了人類集體潛意識：在東亞的審美神經網絡中，「美麗與神聖」從未與蠟黃產生過任何交集。
     </li>
   </ul>
-而下方插入的圖片和影片案例，將進一步佐證這個東亞審美的「白皙即階級」邏輯：
-  <img loading="lazy" src="加藤岳美.webp" alt="日本女藝人加藤岳美" style="max-width: 450px;">
-  <p style="font-size:0.9em; color:#555; text-align:center; margin-top:-6px;">
-    <em>上圖為日本女藝人加藤岳美，她的膚色非常白皙，這也是她在日本娛樂圈中被視為美麗的原因之一。她在西元2001年唱的日文歌《響の調べ》（中文：響之調）是我的拿手曲目之一（如下插入影片所示）</em>
-  </p>
-  <iframe loading="lazy" src="https://www.youtube.com/embed/iJExM7vMjZ4?si=wYtn6FpQ5G9px-CC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  <br>
-
-  <img loading="lazy" src="長澤奈央與山本梓.jpg" alt="長澤奈央與山本梓" style="width: 100%; max-width: 460px; height: auto;">
-  <p style="font-size:0.9em; color:#555; text-align:center; margin-top:-6px;">
-    <em>註：上圖為日本女藝人山本梓（紅色衣服）與長澤奈央（白色衣服），她們和加藤岳美一樣是典型的膚白東亞美女。她們在西元2002年合唱的日文歌《幸せShaking Hands》也是我的拿手曲目之一（如下插入影片所示）</em>
-  </p>
-  <iframe loading="lazy" src="https://www.youtube.com/embed/oGfwQa3xXFE?si=v8PhwVZjUEmy_vuC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  <br>
-  <div class="vertical-embed-wrapper">
-    <iframe loading="lazy" src="https://www.youtube.com/embed/1wHIDiuFh0M" title="《Shiawase Shaking Hands》 Ending Part Piano Cover #特撮ソング #悲傷情歌 #sadsong #sadsongs #supersentaiseries" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  </div>
-  <br>
-
+  <p>而下方插入的圖片和影片案例，將進一步佐證這個東亞審美的「白皙即階級」邏輯：</p>
   <img src="英文課本.jpg" loading="lazy" class="white-bg-img" alt="美國多元族群對比圖" style="width: 100%; max-width: 435px; height:auto; border: 10px solid black;">
   <p style="font-size:0.9em; color:#555; text-align:center; margin-top:-6px;">
     <em>註：上方的謎因向我們呈現美國的族群多樣性，不過圖片中的東亞裔美國人的膚色很明顯與歐裔美國人一樣白，這也說明膚色不是判斷人種的唯一根據</em>
@@ -507,6 +520,259 @@
     <em>上方的插入影片為本網頁的作者在網路上輸入「Japanese Girl AI」、「Chinese Girl AI」、「Korean Girl AI」、「Asian Girl AI」後所出現的搜尋結果。儘管完全沒有加上「pale skin」、「white skin」等關鍵字，各位還是可以看到這些AI生成的東亞女性角色中，皮膚白皙的女性還是佔大多數，甚至在生成中國古裝風的美人時，系統預設吐出的也是欺霜賽雪的膚質。這證明了在東亞集體潛意識與演算法大數據中，白皙從未被「黃皮膚」標籤所取代。背景音樂分別為<a class="yt-link" href="https://www.youtube.com/shorts/yOkp6VOj_kY?feature=share" target="_blank">《戰鬥-通往勝利》</a>、<a class="yt-link" href="https://www.youtube.com/shorts/aY8gg1soR1Q?feature=share" target="_blank">《帝皇再臨》</a>，皆為本網頁的作者親自彈奏。
     </em>
   </p>
+
+  <hr style="border: 0; border-top: 1px dashed #ccc; margin: 28px 0;">
+
+  <h4 style="color: #333; margin-bottom: 10px;">【跨世代實證圖集】歷史科普短片與兩岸三地、日本特攝演員的冷白肌光譜</h4>
+
+  <video controls style="width: 100%; max-width: 600px; display: block; margin: 10px auto; border: 3px solid #333;"><source src="黃種人.mp4" type="video/mp4"></video>
+  <p style="font-size: 0.9em; color: #555; text-align: center; margin-top: -6px;">
+    <em>▲ 歷史人類學科普短片（長度 01:35）：《撕掉「黃種人」偽科學標籤》——影片深入解構 18 世紀西方分類學對東亞人群的政治賦色謬誤，闡明中國及東亞先民原生膚色普遍極為白皙，所謂「黃種人」本質上是西方殖民擴張時期為確立種族階級所人為炮製的偽科學標籤，而非客觀生物學實相。</em>
+  </p>
+
+  <p>
+    以下盤點兩岸三地與日本特攝英雄劇（《鎧甲勇士》、《超人力霸王》、《超級戰隊》、《假面騎士》等作品）中大量極具代表性的演員與藝人。他們在鏡頭前皆擁有<strong>極度白皙通透的皮膚</strong>，徹底粉碎了將東亞人一刀切為「黃皮膚」的粗暴刻板標籤：
+  </p>
+
+  <div class="toku-grid">
+    <!-- 中國與台灣演員 -->
+    <div class="toku-card">
+      <img loading="lazy" src="吳建飛.jpg" alt="吳建飛">
+      <p>▲ 中國演員 吳建飛（《鎧甲勇士光影傳奇》飾演炎龍俠·李炘南）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="郭帥.webp" alt="郭帥">
+      <p>▲ 中國演員 郭帥（《鎧甲勇士光影傳奇》飾演風鷹俠·東杉）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="柏栩栩.jpg" alt="柏栩栩">
+      <p>▲ 中國演員 柏栩栩（《鎧甲勇士光影傳奇》飾演黑犀俠·北淼）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="秦炎仕.webp" alt="秦炎仕">
+      <p>▲ 中國演員 秦炎仕（《鎧甲勇士光影傳奇》飾演地虎俠·坤中）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="張超.webp" alt="張超">
+      <p>▲ 中國演員 張超（《鎧甲勇士光影傳奇》飾演雪獒俠·西釗）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="楊亞.webp" alt="楊亞">
+      <p>▲ 中國女演員 楊亞（《鎧甲勇士光影傳奇》飾演美真）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="盧潔雲.jpeg" alt="盧潔雲">
+      <p>▲ 中國女藝人 盧潔雲（《鎧甲勇士光影傳奇》飾演吳敏慈）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="唐禹哲.jpg" alt="唐禹哲">
+      <p>▲ 台灣男藝人 唐禹哲（《鎧甲勇士之帝皇俠》飾演黎子陽）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="李巍.webp" alt="李巍">
+      <p>▲ 中國男演員 李巍（《鎧甲勇士刑天》飾演李昊天）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="吳昊澤.jpg" alt="吳昊澤">
+      <p>▲ 中國男演員 吳昊澤（《鎧甲勇士刑天》飾演徐霆飛）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="張亞男.jpg" alt="張亞男">
+      <p>▲ 中國男演員 張亞男（《鎧甲勇士刑天》飾演吳剛）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="張維娜.jpg" alt="張維娜">
+      <p>▲ 中國女演員 張維娜（《鎧甲勇士刑天》飾演楊歡迎）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="沈人杰.jpg" alt="沈人杰">
+      <p>▲ 中國男演員 沈人杰（《鎧甲勇士刑天》飾演安迷修）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="龔小鈞.webp" alt="龔小鈞">
+      <p>▲ 中國男演員 龔小鈞（《鎧甲勇士刑天》飾演喬奢費）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="許峰.jpg" alt="許峰">
+      <p>▲ 中國男演員 許峰（《鎧甲勇士拿瓦》飾演端木燕）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="曾祥程.webp" alt="曾祥程">
+      <p>▲ 中國男演員 曾祥程（《鎧甲勇士拿瓦》飾演馬青山）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="劉睿麟.jpeg" alt="劉睿麟">
+      <p>▲ 中國男演員 劉睿麟（《鎧甲勇士拿瓦》飾演馬闊海）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="曹曦月.jpg" alt="曹曦月">
+      <p>▲ 中國女演員 曹曦月（《鎧甲勇士拿瓦》飾演馬靈靈）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="賴藝.webp" alt="賴藝">
+      <p>▲ 中國男演員 賴藝（《鎧甲勇士捕將》飾演南宮信一）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="王暢唱.jpg" alt="王暢唱">
+      <p>▲ 中國女藝人 王暢唱（《鎧甲勇士捕將》飾演蘇筱筱）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="劉俐嘉.jpg" alt="劉俐嘉">
+      <p>▲ 中國女演員 劉俐嘉（《鎧甲勇士捕將》飾演美君）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="張太文.jpg" alt="張太文">
+      <p>▲ 中國男演員 張太文（《鎧甲勇士星曜覺醒》飾演彭天晨）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="陳珂帆.jpg" alt="陳珂帆">
+      <p>▲ 中國男演員 陳珂帆（《鎧甲勇士星曜覺醒》飾演萬中行）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="穆夢嬌.jpg" alt="穆夢嬌">
+      <p>▲ 中國女演員 穆夢嬌（《鎧甲勇士星曜覺醒》）</p>
+    </div>
+
+    <!-- 日本超人力霸王 / 戰隊 / 假面騎士演員 -->
+    <div class="toku-card">
+      <img loading="lazy" src="石黑英雄.webp" alt="石黑英雄">
+      <p>▲ 日本男演員 石黑英雄（《超人力霸王Orb》飾演紅凱）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="濱田龍臣.webp" alt="濱田龍臣">
+      <p>▲ 日本男演員 濱田龍臣（《超人力霸王Geed》飾演朝倉陸）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="山本千尋.jpg" alt="山本千尋">
+      <p>▲ 日本女演員 山本千尋（《超人力霸王Geed》飾演鳥羽來葉）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="平野宏周.jpg" alt="平野宏周">
+      <p>▲ 日本男演員 平野宏周（《超人力霸王Z》飾演夏川遙輝）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="寺坂賴我.jpg" alt="寺坂賴我">
+      <p>▲ 日本男演員 寺坂賴我（《超人力霸王Trigger》飾演真中劍悟）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="豐田留妃.jpg" alt="豐田留妃">
+      <p>▲ 日本女演員 豐田留妃（《超人力霸王Trigger》飾演靜間結名）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="竹內實生.webp" alt="竹內實生">
+      <p>▲ 日本女藝人 竹內實生（《百獸戰隊》飾演牙吠白·大河冴）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="加藤岳美.webp" alt="加藤岳美">
+      <p>▲ 日本女藝人 加藤岳美（《百獸戰隊》飾演巫女 Tetomu）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="長澤奈央.jpg" alt="長澤奈央">
+      <p>▲ 日本女藝人 長澤奈央（《忍風戰隊》飾演野乃七海）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="山本梓.webp" alt="山本梓">
+      <p>▲ 日本女藝人 山本梓（《忍風戰隊》飾演芙拉畢瓊）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="富田翔.avif" alt="富田翔">
+      <p>▲ 日本男演員 富田翔（《爆龍戰隊》飾演三條幸人）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="伊藤愛子.jpg" alt="伊藤愛子">
+      <p>▲ 日本女藝人 伊藤愛子（《爆龍戰隊》飾演樹蘭琉）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="田中幸太朗.jpg" alt="田中幸太朗">
+      <p>▲ 日本男演員 田中幸太朗（《爆龍戰隊》飾演仲代壬琴）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="木下亞由美.webp" alt="木下亞由美">
+      <p>▲ 日本女藝人 木下亞由美（《特搜戰隊》飾演刑事黃·禮紋茉莉花）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="菊地美香.jpg" alt="菊地美香">
+      <p>▲ 日本女演員 菊地美香（《特搜戰隊》飾演刑事粉紅·胡堂小梅）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="甲斐麻美.jpg" alt="甲斐麻美">
+      <p>▲ 日本女演員 甲斐麻美（《魔法戰隊》飾演魔法藍·小津麗）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="中村知世.jpg" alt="中村知世">
+      <p>▲ 日本女藝人 中村知世（《轟轟戰隊》飾演冒險黃·間宮菜月）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="末永遙.jpg" alt="末永遙">
+      <p>▲ 日本女演員 末永遙（《轟轟戰隊》飾演冒險粉紅·西堀櫻）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="松坂桃李.jpg" alt="松坂桃李">
+      <p>▲ 日本男演員 松坂桃李（《侍戰隊真劍者》飾演志葉丈瑠）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="高梨臨.jpg" alt="高梨臨">
+      <p>▲ 日本女演員 高梨臨（《侍戰隊真劍者》飾演白石茉子）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="千葉雄大.jpg" alt="千葉雄大">
+      <p>▲ 日本男演員 千葉雄大（《天裝戰隊護星者》飾演護星紅·艾利斯）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="佐藤里香.jpg" alt="佐藤里香">
+      <p>▲ 日本女藝人 佐藤里香（《天裝戰隊護星者》飾演護星粉紅·繪里）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="至尊淳.webp" alt="志尊淳">
+      <p>▲ 日本男星 志尊淳（《烈車戰隊特急者》飾演特急1號·來斗）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="小田切讓.jpg" alt="小田切讓">
+      <p>▲ 日本男星 小田切讓（《假面騎士空我》飾演五代雄介）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="松田悟志.jpg" alt="松田悟志">
+      <p>▲ 日本男演員 松田悟志（《假面騎士龍騎》飾演秋山蓮）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="小田井涼平.jpeg" alt="小田井涼平">
+      <p>▲ 日本男演員 小田井涼平（《假面騎士龍騎》飾演北岡秀一）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="杉山彩乃.jpg" alt="杉山彩乃">
+      <p>▲ 日本女藝人 杉山彩乃（《假面騎士龍騎》飾演神崎優衣）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="佐藤健.jpg" alt="佐藤健">
+      <p>▲ 日本男星 佐藤健（《假面騎士電王》飾演野上良太郎）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="犬飼貴丈.webp" alt="犬飼貴丈">
+      <p>▲ 日本男星 犬飼貴丈（《假面騎士build》飾演桐生戰兔）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="清水明日香.jpeg" alt="清水明日香">
+      <p>▲ 日本女藝人 清水明日香（《超星神》飾演獅堂未加）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="磯山沙也加.webp" alt="磯山沙也加">
+      <p>▲ 日本寫真女星 磯山沙也加（《超星神》飾演早乙女蘭）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="伊藤久美子.jpg" alt="伊藤久美子">
+      <p>▲ 日本女演員 伊藤久美子（《超星神》飾演魚住愛）</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="井村空美.webp" alt="井村空美">
+      <p>▲ 日本女演員 井村空美（《魔彈戰記龍劍道》飾演左京鈴）</p>
+    </div>
+  </div>
+
+  <img loading="lazy" src="鎧甲勇士的帥哥們.jpg" alt="鎧甲勇士的帥哥們" style="width: 100%; max-width: 600px; border: 1px solid #ddd;">
+  <p style="font-size:0.9em; color:#555; text-align:center; margin-top:-6px;">
+    <em>▲ 鎧甲勇士第一部至第三部之帥哥召喚人與反派合輯，皆呈現相當白皙的膚質。</em>
+  </p>
+
   <!-- 3.2 子標題 -->
   <div class="audit-note" style="background-color: #fafafa; border-left: 4px solid #b89d6c; padding: 18px; margin: 25px 0; border-radius: 0 8px 8px 0; box-shadow: inset 0 0 4px rgba(0,0,0,0.02);">
     <h3 id="section3-2" style="margin-top: 0; color: #222; font-size: 1.2em;">💡 3.2 演算法盲測審計：無提示詞下的「觀音菩薩」預設著色劑穿幫現場</h3>
@@ -517,14 +783,14 @@
       作者在提示詞中僅輸入中性的宗教 IP 與基本性別構圖：<code>"Guanyin bodhisattva with beautiful female appearance in TV drama sits on a lotus in a pond, dresses herself in flowing robes and elegant Buddhist garments of sexy white lace style..."</code>。<strong>在這段描述中，作者完全沒有加入「東亞人（East Asian）」、「黃種人（Mongolian）」或「皮膚白皙（pale/white skin）」等任何關於族裔與膚色的關鍵字。</strong>
     </p>
     <p>
-      然而，盲測吐出的多模態結果卻極具穿透力——<strong>演算法 100% 自動生成了皮膚極致粉白、面容精緻的東亞美女 UI。</strong>
+      然而，盲測吐出的多模態結果卻極具穿透力——<strong>演算法自動生成了皮膚極致粉白、面容精緻的東亞美女 UI。</strong>
     </p>
     <p>
-      這在數據人類學上實錘了兩件冷酷的 Facts：
+      這在數據人類學上實錘了兩件事實：
     </p>
     <ul>
-      <li><strong>「神聖 UI」的千年強行覆蓋（Override）：</strong> 原始印度神話或早期西域壁畫中，那位源自印歐語族（雅利安人）、蓄著小鬍子、骨骼立體、長相英俊的原始男性觀音 Data，在大數據庫的權重矩陣裡早已被東亞千年的傳教二創洗產地給徹底抹殺，使 AI 模型預設將其與「東亞粉白美女」標籤死死錨定。</li>
-      <li><strong>「黃皮膚」政治標籤的集體內耗破產：</strong> 流行歌詞長年教條式傳唱著「黑眼睛黑頭髮黃皮膚」，但當大數據與集體潛意識在編譯最美麗、最神聖、甚至帶有極致現代商業性吸引力（如蕾絲內衣與丁字褲的反差博弈）的視覺符號時，人類大腦與演算法都無一例外、極其誠實地選擇了與「黃皮膚」完全割裂的「欺霜賽雪、膚白如玉」。</li>
+      <li><strong>「神聖 UI」的千年強行覆蓋（Override）：</strong> 原始印度神話或早期西域壁畫中，那位源自印歐語族（雅利安人）、蓄著小鬍子、骨骼立體、長相英俊的原始男性觀音 Data，在大數據庫的權重矩陣裡早已被東亞千年的傳教二創洗產地給覆蓋，使 AI 模型預設將其與「東亞粉白美女」標籤死死錨定。</li>
+      <li><strong>「黃皮膚」政治標籤的集體內耗破產：</strong> 流行歌詞長年教條式傳唱著「黑眼睛黑頭髮黃皮膚」，但當大數據與集體潛意識在編譯最美麗、最神聖、甚至帶有極致現代商業性吸引力（如蕾絲內衣與丁字褲的反差博弈）的視覺符號時，人類大腦與演算法都無一例外、誠實地選擇了與「黃皮膚」完全割裂的「欺霜賽雪、膚白如玉」。</li>
     </ul>
 
     <div class="evidence-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 20px;">
@@ -546,15 +812,15 @@
       </div>
       <div style="text-align: center;">
         <img loading="lazy" src="guan_yin_sexy5.jpg" class="white-bg-img" alt="Grok 盲測證物 5" style="width: 100%; height: auto; display: block; border: 1px solid #ddd; border-radius: 4px;">
-        <span style="font-size: 11px; color: #777; display: block; margin-top: 4px;">證物 E：特徵特寫审計 1</span>
+        <span style="font-size: 11px; color: #777; display: block; margin-top: 4px;">證物 E：特徵特寫審計 1</span>
       </div>
       <div style="text-align: center;">
         <img loading="lazy" src="guan_yin_sexy6.jpg" class="white-bg-img" alt="Grok 盲測證物 6" style="width: 100%; height: auto; display: block; border: 1px solid #ddd; border-radius: 4px;">
-        <span style="font-size: 11px; color: #777; display: block; margin-top: 4px;">證物 F：特徵特寫审計 2</span>
+        <span style="font-size: 11px; color: #777; display: block; margin-top: 4px;">證物 F：特徵特寫審計 2</span>
       </div>
       <div style="text-align: center;">
         <img loading="lazy" src="guan_yin_sexy7.jpg" class="white-bg-img" alt="Grok 盲測證物 7" style="width: 100%; height: auto; display: block; border: 1px solid #ddd; border-radius: 4px;">
-        <span style="font-size: 11px; color: #777; display: block; margin-top: 4px;">證物 G：特徵特寫审計 3</span>
+        <span style="font-size: 11px; color: #777; display: block; margin-top: 4px;">證物 G：特徵特寫審計 3</span>
       </div>
       <div style="text-align: center;">
         <video controls class="white-bg-img" style="width: 100%; height: auto; aspect-ratio: auto; display: block; border: 1px solid #ddd; border-radius: 4px; margin: 0;"><source src="guan_yin.mp4" type="video/mp4"></video>
@@ -586,7 +852,7 @@
       為了打破東亞文化圈對該宗教符號的單一認知 Bug，作者進一步調用控制組，在 SuperGrok 中輸入了還原觀音菩薩（Avalokiteśvara）在西元元年前後，源自古印度半島、高鼻深目、蓄鬍、體格挺拔的雅利安男性特徵提示詞。
     </p>
     <p>
-      盲測吐出的多模態結果（如下方證物所示）極具震撼力，左側完美還原了古印度犍陀羅風格的石雕男相神像，右側則生成了擁有深邃西亞/高加索骨骼、飽滿胸腹肌並蓄著威嚴小鬍子的印度英俊肉身。這才是觀音菩薩在歷史演化地理學上，最初、最真實的漢子模樣。
+      盲測吐出的多模態結果（如下方證物所示）極具震撼力，左側還原了古印度犍陀羅風格的石雕男相神像，右側則生成了擁有深邃西亞/高加索骨骼、飽滿胸腹肌並蓄著威嚴小鬍子的印度英俊肉身。這更接近觀音菩薩在歷史演化地理學上，最初的樣貌。
     </p>
     <p>
       然而，將此控制組與前述的東亞女版觀音並置，便會暴露出一場生理人類學與政治色碼分類上的<strong>「終極膚色脫鉤悖論」</strong>：
@@ -601,7 +867,7 @@
     </ul>
     <blockquote>
       <strong>數位人類學除錯結論：</strong><br>
-      這幅並排畫面產生了毀滅性的黑色幽默：被政治標籤定義為「白人」的原始印度男觀音，在畫面上頂著「黃褐色」的健康肉體；而被政治標籤定義為「黃種人」的東亞女觀音，在畫面上卻流淌著「粉白色」的精緻UI。強權口中的「種族命名空間（Namespace）」與畫面的「物理光譜數據（Data）」，在這裡再次發生了毀滅性的 Type Mismatch。
+      這幅並排畫面產生了強烈的黑色幽默：被政治標籤定義為「白人」的原始印度男觀音，在畫面上頂著「黃褐色」的健康肉體；而被政治標籤定義為「黃種人」的東亞女觀音，在畫面上卻流淌著「粉白色」的精緻UI。強權口中的「種族命名空間（Namespace）」與畫面的「物理光譜數據（Data）」，在這裡再次發生了嚴重的 Type Mismatch。
     </blockquote>
 
     <div class="evidence-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 20px;">
@@ -645,7 +911,7 @@
   </blockquote>
   <video controls style="border:red solid 5px"><source src="葉問4.mp4" type="video/mp4"></video>
   <p style="margin-top: 15px;">
-    這精準戳破了種族主義者的盲點：在他們的權力結構裡，大腦早就裝載了傲慢的 UI 鋼印，即使自己曬得比華人還黑、即使華人長得比他們更白，他們依然要教條式地使用 "yellow" 來進行政治定罪。畫面上的「物理顏色深淺（Data）」，與強權口中的「種族命名空間（Namespace）」，在這裡徹底發生了毀滅性的脫鉤。
+    這精準戳破了種族主義者的盲點：在他們的權力結構裡，大腦早就裝載了傲慢的 UI 鋼印，即使自己曬得比華人還黑、即使華人長得比他們更白，他們依然要教條式地使用 "yellow" 來進行政治定罪。畫面上的「物理顏色深淺（Data）」，與強權口中的「種族命名空間（Namespace）」，在這裡徹底發生了脫鉤。
   </p>
 </div>
 
@@ -657,7 +923,7 @@
   <ul>
     <li>
       <strong>天然的棕色與窒息的教條審查：</strong><br>
-      遺傳學早已證實，東亞人群的黑色素基因表現本就存在連續光譜，許多人天生就帶有深棕、淺褐或栗色毛髮。然而，東亞傳統教育體制中極度缺乏基本的生物學常識與對個體多樣性的尊重，長期將「純黑髮」與「道德操守、紀律服從」強行綁定。如日本與台灣社會屢見不鮮的「黑髮校規」慘劇——學校與師長甚至會以「不染黑就別來上學」、從班級名冊除名等極端手段，粗暴強迫天生淺褐髮的女學生反覆將頭髮染黑，甚至引發學生頭皮受損、精神受創而提告求償等荒謬官司。這種對原生生物特徵的粗暴閹割，徹底暴露了僵化體制在面對生命多樣性時的無知與窒息感。
+      遺傳學早已證實，東亞人群的黑色素基因表現本就存在連續光譜，許多人天生就帶有深棕、淺褐或栗色毛髮。然而，東亞傳統教育體制中極度缺乏基本的生物學常識與對個體多樣性的尊重，長期將「純黑髮」與「道德操守、紀律服從」強行綁定。如日本與台灣社會屢見不鮮的「黑髮校規」爭議——學校與師長甚至會以「不染黑就別來上學」、從班級名冊除名等極端手段，粗暴強迫天生淺褐髮的女學生反覆將頭髮染黑，甚至引發學生頭皮受損、精神受創而提告求償等官司。
     </li>
     <li>
       <strong>影視美學的層次重構：</strong><br>
@@ -673,20 +939,18 @@
     </li>
   </ul>
 
-  <!-- 圖片考據一：天生淺髮被逼染黑的新聞實證 -->
   <img loading="lazy" src="螢幕擷取畫面%202026-03-25%20213554.png" style="border:5px red solid; max-width: 100%; height: auto;" alt="日本女高中生天生髮色淺遭校方強迫染黑的新聞實證截圖">
   <p style="font-size:0.9em; color:#555; text-align:center; margin-top:6px; line-height: 1.5;">
     <strong>▲ 制度性窒息的真實證物（東亞黑髮校規爭議）：</strong><br>
-    檢索文獻與新聞報導紀錄了多起日本高校逼迫天生棕髮女學生染黑的真實案件。學校以「違反校規」為由實施孤立、逼迫退學甚至要求四天染黑一次，最終引發國家賠償訴訟。這項鐵證具象化了東亞教育體制長期缺乏生物學常識、將單一視覺符號強行昇華為道德審查的荒誕現狀。
+    檢索文獻與新聞報導紀錄了多起日本高校逼迫天生棕髮女學生染黑的真實案件。
   </p>
 
   <iframe loading="lazy" src="https://www.youtube.com/embed/_TjItGP04mg?si=m7oSUsqdDDra8pg6" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-  <!-- 圖片考據二：特攝界四大將軍考據 -->
   <img loading="lazy" src="端木將軍.jpg" width="456" height="897" style="border:5px red solid; max-width: 100%; height: auto;" alt="特攝界四大將軍熱門貼文截圖">
   <p style="font-size:0.9em; color:#555; text-align:center; margin-top:6px; line-height: 1.5;">
     <strong>▲ 影視鏡頭的美學實證（特攝界四大將軍對比）：</strong><br>
-    截自社群熱門討論之「特攝界四大將軍」對照圖。右下角正是《鎧甲勇士拿瓦》中由許峰飾演的端木燕（端木將軍），頂著一頭極具辨識度、蓬鬆微捲的自然深棕髮；與上方《超人力霸王特利卡》、《暴太郎戰隊》、《假面騎士極狐》的主角群並列，直觀展現了當代影視創作者如何透過棕髮與暖色調打破純黑髮的沉重感，塑造立體英雄人設。另外，各位也可以發現這張截圖中的四位東亞帥哥的皮膚都很白皙，這也再次印證了前述的「膚色反轉」現象：即便是被政治標籤定義為「黃種人」的東亞人，在鏡頭下仍能呈現出極致白皙的皮膚。
+    截自社群熱門討論之「特攝界四大將軍」對照圖。右下角正是《鎧甲勇士拿瓦》中由許峰飾演的端木燕（端木將軍），頂著蓬鬆微捲的自然深棕髮；且截圖中的四位東亞帥哥的皮膚都很白皙，再次印證「膚色反轉」現象。
   </p>
 
   <div class="video-grid-box">
@@ -703,10 +967,9 @@
   </div>
 
   <div class="vertical-embed-wrapper">
-    <iframe loading="lazy" src="https://www.youtube.com/embed/CWAKU40kH5I" title="子瑜「粉紅髮」新造型亮相 芭比造型粉絲誤認：以為是AI｜NOWNEWS #TWICE #韓國 #造型 #女團 #子瑜 #染髮" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <iframe loading="lazy" src="https://www.youtube.com/embed/CWAKU40kH5I" title="子瑜「粉紅髮」新造型亮相" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   </div>
 
-  <!-- 圖片考據三：加拿大畢業典禮現場 -->
   <img src="畢業典禮.jpg" loading="lazy" style="border: 5px red solid; width: 100%; max-width: 420px; height: auto;" alt="皮膚白皙且染金髮的韓國女留學生和一群有著深膚色與黑髮的印度留學生一起參加畢業典禮">
   <div style="color:white; background:black; padding:12px 16px; margin-top:10px; border-radius:4px; font-size:0.92em; line-height: 1.6;">
     <strong>▲ 跨國場域的人類學視覺反諷（加拿大畢業典禮現場）：</strong>
@@ -714,11 +977,11 @@
       <li>畫面中央的韓國女留學生，生長於高緯度環境並擁有一身通透粉白膚色，在現代染髮美學加持下留著一頭亮麗金髮；</li>
       <li>圍繞在她身旁、在體質人類學上被劃為「高加索白人」分支的南亞印度同學，卻因地緣低緯度的強光適應，展現出健康的深褐膚質與濃黑毛髮。</li>
     </ul>
-    這張風靡海外社群的寫實照片，用最強烈的視覺反差揭露了事實：<strong>真實的人體外觀是地緣演化與現代美學選擇的交織結果，而非殖民偽科學那套僵死的教條標籤。</strong>
+    這張寫實照片用強烈的視覺反差揭露了事實：<strong>真實的人體外觀是地緣演化與現代美學選擇的交織結果，而非僵死的教條標籤。</strong>
   </div>
 
   <blockquote>
-    當歌詞還在教條式傳唱「黑眼睛、黑頭髮」時，現代亞洲人早已透過科學認知、隱形眼鏡與染髮技術，徹底奪回了定義自我形象的主控權。
+    當歌詞還在教條式傳唱「黑眼睛、黑頭髮」時，現代亞洲人早已透過科學認知、隱形眼鏡與染髮技術，奪回了定義自我形象的主控權。
   </blockquote>
 </div>
 
@@ -727,9 +990,6 @@
   <p>
     既然膚色深淺不是劃分人種的絕對根據，那另一個常讓人產生的疑問是：<strong>中國北方、韓國與日本的緯度明明與歐洲許多國家相當，為何在排除染髮劑與隱形眼鏡的情況下，東亞常規人群卻極少出現天生的金髮與藍眼？</strong>
   </p>
-  <p>
-    這背後是由氣候環境選擇壓力、地理屏障，以及基因突變的隨機性共同寫下的演化答案，同時也交織著大眾對虛擬角色的視覺認知誤區：
-  </p>
 
   <h3 id="section6-1">1. 氣候環境的選擇壓力：溫帶季風 vs 溫帶海洋</h3>
   <ul>
@@ -737,33 +997,33 @@
       <strong>歐洲（溫帶海洋性/副極地氣候）：</strong><br>受到大西洋暖流與西風帶影響，西北歐與北歐整年陰雨、多雲、霧氣重，<strong>全年日照時間極短</strong>。為了在極度缺乏陽光的環境下合成足夠的維生素 D（防止佝僂病），北歐人演化出極致白皙的皮膚，連帶著眼睛和頭髮的黑色素也降到了最低。
     </li>
     <li>
-      <strong>東亞北方（溫帶季風氣候）：</strong><br>雖然冬天寒冷、緯度高，但<strong>四季分明，春春夏兩季的日照其實非常充足且強烈</strong>。東亞人的生理機制不需要把頭髮和眼睛的黑色素完全「褪去」來獲取維生素 D，反而需要保留一定程度的黑色素（如天然的黑髮或深棕髮、黑眼或茶眼）來防禦夏秋兩季強烈的紫外線傷害。這導致淺色基因在東亞常規人群中缺乏普遍的選擇壓力。
+      <strong>東亞北方（溫帶季風氣候）：</strong><br>雖然冬天寒冷、緯度高，但<strong>四季分明，春夏兩季的日照其實非常充足且強烈</strong>。東亞人的生理機制不需要把頭髮和眼睛的黑色素完全「褪去」來獲取維生素 D，反而需要保留一定程度的黑色素（如天然的黑髮或深棕髮、黑眼或茶眼）來防禦夏秋兩季強烈的紫外線傷害。
     </li>
   </ul>
 
   <h3 id="section6-2">2. 遺傳學與動漫美學的終極思辨：現實的「獨立突變」vs 二次元的「混血誤區」</h3>
   <p>
-    <strong>首先必須肯定的是：黃色人種天生金髮碧眼（或淺色瞳孔）在現實中是完全有可能的！</strong> 社群媒體上如「天狗衛視」曾分享過一組震驚網路的北亞蒙古兒童照片，就是最鐵證如山的現實案例。但很多人在討論這個話題時，常會興高采烈地拿動漫遊戲角色來當例子，例如《格鬥天王》（KOF）裡同樣頂著天生金髮的<strong>二階堂紅丸</strong>與<strong>阪崎良</strong>。但嚴格來說，<strong>這兩位虛構角色在科學論證上，完全不能當作東亞人天生金髮的證據：</strong>
+    <strong>首先必須肯定的是：黃色人種天生金髮碧眼（或淺色瞳孔）在現實中是完全有可能的。</strong> 社群媒體上如「天狗衛視」曾分享過一組北亞蒙古兒童照片，就是現實案例。但許多人討論時常會拿動漫遊戲角色來當例子，例如《格鬥天王》（KOF）裡頂著天生金髮的<strong>二階堂紅丸</strong>與<strong>阪崎良</strong>。嚴格來說，<strong>這兩位虛構角色不能當作東亞人天生金髮的證據：</strong>
   </p>
   <ul>
     <li>
-      <strong>官方設定的血統本質：</strong><br>翻開官方設定集，紅丸與阪崎良的金髮，純粹是因為他們的<strong>母親都是美國白人</strong>。這在遺傳學上屬於常規的跨種族通婚、繼承高加索人隱性基因的表現，而非黃種人自身的局部基因突變。
+      <strong>官方設定的血統本質：</strong>翻開官方設定集，紅丸與阪崎良的金髮，純粹是因為他們的<strong>母親都是美國白人</strong>，屬於跨種族通婚繼承高加索人隱性基因的表現。
     </li>
     <li>
-      <strong>二次元「無人種畫風」的骨骼盲點：</strong><br>日系動漫習慣用大眼睛、尖下巴的極簡線條來畫所有人，這種視覺流派抹平了現實中眼窩深淺與鼻樑高度的生物學差異。在他們所處世界線的「現實」中，這兩位混血兒極可能長著立體的高加索人（白人）五官，在遺傳學上屬於常規的顯性常態，只是被 2D 畫風「壓平」了。
+      <strong>二次元「無人種畫風」的骨骼盲點：</strong>日系動漫習慣用大眼睛、尖下巴的極簡線條抹平眼窩深淺與鼻樑高度的生物學差異。
     </li>
     <li>
-      <strong>名字引發的「沙龍染髮」視覺冤案：</strong><br>妙就妙在，因為他們的名字極具日本傳統色彩，大眾的大腦就會自動啟動文化經驗法則，判定他們是「去日本街頭沙龍染髮的不良少年」——就像《GTO麻辣教師》裡 100% 純東亞臉孔、為了宣示反叛而後天漂染金髮的<strong>鬼塚英吉</strong>，或是《灌籃高手》的櫻木花道那樣。大眾往往僅憑「名字標籤」就盲目通靈判定他們是後天染髮，直接忽略了紅丸與良血統裡的西方基因事實。
+      <strong>名字引發的「沙龍染髮」視覺冤案：</strong>因為他們的名字極具日本色彩，大眾容易誤判他們是像《GTO麻辣教師》<strong>鬼塚英吉</strong>或《灌籃高手》櫻木花道那樣的後天漂染。
     </li>
     <li>
-      <strong>現實世界中的萬中選一奇蹟：</strong><br>反觀天狗衛視貼出的那些蒙古人照片，才是真正符合人類學上的基因斑斕奇蹟。遺傳學證明，控制面部骨骼（五官）的基因與控制黑色素（髮色瞳色）的基因是完全「解耦」獨立抽籤的。在完全沒有西方白人血統的情況下，那些孩子擁有一張<strong>極度純正、扁平的東亞面孔（寬顴骨、內眥贅皮單眼皮），卻因局部基因獨立突變，自帶一頭璀璨的亞麻金髮</strong>。這種奇蹟在常規人口中機率極低，但它是大自然隱性基因的真實大爆發。
+      <strong>現實世界中的獨立突變：</strong>反觀天狗衛視貼出的蒙古人照片，在沒有西方白人血統的情況下，孩子擁有純正東亞面孔（寬顴骨、內眥贅皮單眼皮），卻因局部基因獨立突變自帶亞麻金髮。
     </li>
   </ul>
   <img id="tengu_media" src="天狗衛視.jpg" alt="" width="435" height="941" style="border:5px red solid">
   <br>
   <img src="天狗衛視2.jpg" alt="" width="435" height="941" style="border:5px red solid">
   <blockquote>
-    這說明了演化的美妙與大眾認知的集體盲區：我們常常被「名字」和「二次元線條」牽著鼻子走，誤把虛擬世界裡的西方混血常態當成作怪染髮；卻又在現實的統計學傲慢下，把生物學上萬中選一的「純東亞獨立突變奇蹟」誤判為違反校規的不良少年。
+    我們常常被「名字」和「二次元線條」牽著鼻子走，誤把虛擬世界裡的西方混血常態當成作怪染髮；卻又在現實的統計學傲慢下，把生物學上罕見的「純東亞獨立突變」誤判為違反校規的不良少年。
   </blockquote>
   相關連結：<br>
   <a class="yt-link" href="https://youtu.be/eXpv93-pomY" target="_blank">金髮碧眼蒙古人！</a>（此影片禁止在第三方網站播放所以只能使用超連結）
@@ -776,14 +1036,14 @@
   </p>
 
   <ul>
-    <li><strong>權力的標籤與命名空間（Namespace）的背離：</strong><br>同樣的膚色，在《葉問 4》的歧視者口中是惡意的 "Yellow"，在美容院卻是追求健康的「小麥色」。如同在 SuperGrok 的雙向盲測中，被歸類為高加索白人分支的古印度男觀音，曬出了黃褐色的肉體；而被標籤為黃種人的東亞女觀音，卻被大數據塗上了粉白的 UI。物理光譜上的顏色（Data），永遠在跟政治強加的種族標籤（Label）進行無聲的對抗。</li>
-    <li><strong>認同的流動與審美鋼印：</strong><br>同樣是天生棕髮或偶發的金髮奇蹟，在僵化的校規下被貼上「叛逆、違規」的標籤甚至逼迫染黑。但在流行偶像、虛構美學、乃至於 AI 演算法的矩陣權重裡，那種對「膚白如玉、髮色斑斕」的極致渴望，早已成了跨越歷史與科技的底層共識。</li>
-    <li><strong>適應的誤讀：</strong><br>面對高緯度環境，北歐人演化出金髮碧眼，東亞北方人則保留黑色素應對強烈季風日照，並演化出單眼皮防風禦寒。大自然精妙的生存解答，卻常被僵化的社會體制簡化為「染髮違規」或「種族優劣」的刻板符號。</li>
-    <li><strong>虛構創作與宗教符號的完全解放：</strong><br>虛構創作與傳教美學最迷人之處，就在於它們不需要對現實的演化論或地理庫負責，而是轉而對觀眾的想像力負責。正如起源於東歐泥濘、面目可憎的吸血鬼傳說，在撞擊東亞文化圈後，演化出《我和殭屍有個約會》、《獵命師傳奇》、《彼岸島》、《夜行書生》的在地化美學；同樣地，一位來自熱帶印度的西域蓄鬍硬漢觀音（Avalokiteśvara），在跨越千年的地緣母性崇拜與商業娛樂化二創後，也能被完全解構，化身為當代影視與 AIGC 盲測中穿著蕾絲內衣、膚白如玉的東亞美女。當創作主動宣告「純屬虛構」時，視覺與文化特徵便獲得了無限的自由。</li>
+    <li><strong>權力的標籤與命名空間（Namespace）的背離：</strong>同樣的膚色，在《葉問 4》的歧視者口中是惡意的 "Yellow"，在美容院卻是追求健康的「小麥色」。</li>
+    <li><strong>認同的流動與審美鋼印：</strong>同樣是天生棕髮或偶發的金髮奇蹟，在僵化的校規下被貼上「叛逆、違規」的標籤，但在流行偶像與演算法權重裡，「膚白如玉、髮色斑斕」早已是底層共識。</li>
+    <li><strong>適應的誤讀：</strong>面對高緯度環境，北歐人演化出金髮碧眼，東亞北方人則保留黑色素應對強烈季風日照，並演化出單眼皮防風禦寒。</li>
+    <li><strong>虛構創作與宗教符號的完全解放：</strong>起源於東歐泥濘的吸血鬼傳說，在東亞演化出《我和殭屍有個約會》、《獵命師傳奇》、《彼岸島》、《夜行書生》的在地化美學；來自古印度的蓄鬍男相觀音，也在千年母性崇拜與二創後化身為膚白如玉的東亞美女。</li>
   </ul>
 
   <blockquote>
-    外貌與符號本身沒有固定意義，意義來自觀看者腦中的成見、大自然的生存適應、創作者主動的解構（如將印度男觀音二創漂白為東亞女觀音），以及展示者背後的勇氣。
+    外貌與符號本身沒有固定意義，意義來自觀看者腦中的成見、大自然的生存適應、創作者主動的解構，以及展示者背後的勇氣。
   </blockquote>
 
   <div class="video-grid-box">
@@ -800,26 +1060,19 @@
 <h2 id="section8">八、 次文化視覺編譯：東亞面孔與非黑髮 UI 組件的防碰撞除錯報告</h2>
 <div class="case">
   <p>
-    承接前述關於氣候演化與環境訊號的解構，在動漫、影視與當代 AIGC 的「視覺編譯（Visual Compilation）」工業裡，東亞面孔搭配斑斕髮色，早就成了業界心照不宣的系統預設 UI。
-  </p>
-  <p>
-    身為創作者，若在奇幻世界觀中強行賦予神怪角色歐美高加索人的深邃骨骼，往往會產生毀滅性的地緣違和感。因此，最成熟的設計策略是<strong>「保留東亞常規面孔 Data，並將髮色與物種特徵作為獨立的 UI Components（外觀組件）進行解耦與掛載」</strong>。這套色彩解耦的潛規則，橫跨了純人類的武俠文本與非人類的神怪世界線：
+    在動漫、影視與當代 AIGC 的「視覺編譯（Visual Compilation）」工業裡，東亞面孔搭配斑斕髮色，早就成了業界心照不宣的系統預設 UI。最成熟的設計策略是<strong>「保留東亞常規面孔 Data，並將髮色與物種特徵作為獨立的 UI Components（外觀組件）進行解耦與掛載」</strong>：
   </p>
 
   <h3 id="8-1">1. 歷史文獻與武俠底層的獨立突變：金毛獅王謝遜</h3>
   <ul>
-    <li>
-      在金庸的經典武俠小說《倚天屠龍記》中，頂天立地的純中原人類<strong>「金毛獅王」謝遜</strong>，在完全沒有後天漂染技術的古代，便頂著一頭標誌性的天然金髮。
-    </li>
-    <li>
-      原著從張翠山的系統審計視角出發，明確判定其非外族混血。在生理遺傳學上，這屬於非高加索裔常規人群中，控制黑色素生成的隱性基因隨機突變（黃髮症或白化症之輕度變體）。這與現實中蒙古兒童自帶亞麻金髮的奇蹟完美互鎖，成為他震懾仇敵、展現悲劇性荷爾蒙的強大視覺訊號。
-    </li>
+    <li>在金庸的經典武俠小說《倚天屠龍記》中，純中原人類<strong>「金毛獅王」謝遜</strong>頂著一頭標誌性的天然金髮，原著明確判定其非外族混血。</li>
+    <li>在生理遺傳學上，這屬於非高加索裔常規人群中，控制黑色素生成的隱性基因隨機突變（黃髮症或白化症之輕度變體），與現實中蒙古兒童自帶亞麻金髮的案例互相呼應。</li>
   </ul>
 
   <h3 id="8-2">2. 物種原生 IP 的視覺映射（Visual Mapping）：白髮與水族色系</h3>
   <ul>
     <li>
-      <strong>神獸與妖族的人形封裝：</strong> 當非人類的神獸轉職為人類 UI 時，次文化習慣將其動物原型的色調提取出來，直接封裝成人類的髮色。例如2011版的《西遊記》中的人形狀態下的<strong>小白龍</strong>鎖定璀璨白髮；日漫《犬夜叉》中的<strong>犬夜叉與殺生丸</strong>、或是《妖怪少爺》的<strong>奴良祖孫三代</strong>，皆因原型為空靈的「白犬」或「滑頭鬼」，而全面調用「冷冽銀絲 ＋ 東亞俊美面孔」的網格。
+      <strong>神獸與妖族的人形封裝：</strong>2011版《西遊記》中的<strong>小白龍</strong>鎖定璀璨白髮；《犬夜叉》的<strong>犬夜叉與殺生丸</strong>、《妖怪少爺》的<strong>奴良祖孫三代</strong>，皆調用「冷冽銀絲 ＋ 東亞俊美面孔」的網格。
       <br>
       <img src="小白龍.png" alt="" loading="lazy" style="border:5px red solid">
       <br>
@@ -828,7 +1081,7 @@
       <iframe loading="lazy" src="https://www.youtube.com/embed/mjWkUgAg1HQ?si=ldN9qTRK_aPNhC6C" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </li>
     <li>
-      <strong>絕對力量的色彩對齊：</strong> 同樣地，許多水族妖怪在化形時，髮色皆偏向淡藍、青色或純白（如《哪吒之魔童降世》中的<strong>敖丙</strong>、以及《十萬個冷笑話》哪吒篇裡的<strong>海龍王</strong>），這在業界早就成了強化物種辨識度的標準底層代碼（Base Class）。
+      <strong>水族妖怪的色彩對齊：</strong>如《哪吒之魔童降世》中的<strong>敖丙</strong>與《十萬個冷笑話》裡的<strong>海龍王</strong>，髮色皆偏向淡藍、青色或純白。
       <br>
       <iframe loading="lazy" src="https://www.youtube.com/embed/KnV__800DEI?si=HPHW9gamP2wFEiKn" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       <br>
@@ -837,42 +1090,18 @@
   </ul>
 
   <h3 id="8-3">3. 普陀山部下 Namespace 的排除法審計（Exclusive Filter）</h3>
-  <p>
-    然而，在為高貴白皙的觀音菩薩挑選二次創作的配對（CP）對象時，並非所有神怪角色都能無縫相容。本網頁作者站在生理生物學、骨骼動力學與文本權限的角度，對觀音旗下的部下節點進行了嚴密的條件過濾：
-  </p>
   <ul>
-    <li>
-      <strong>❌ <code>Drop</code> 黑熊精 —— 體積系統溢位 Bug：</strong><br>
-      黑熊精本體是直立接近兩公尺、橫向骨骼與肌肉滿載的叢林巨獸。若強行將數百公斤的「寬體黑熊 Data」壓縮封裝進流暢、精緻的東亞型男 UI 裡，在生理演化學上屬於嚴重的資料截斷（Data Truncation），化為人形必然粗笨橫肉。若保留黑毛特徵，更會演變成「精緻網紅臉搭配滿身剛毛」的視覺穿幫（UI Glitch）。
-    </li>
-    <li>
-      <strong>❌ <code>Drop</code> 靈感大王 —— 低等物種穿幫與「水族館滑稽悖論」：</strong><br>
-      靈感大王本體僅是低等硬骨魚類（金魚）。當我們親臨現代水族館，凝視魚缸裡那些連游動方向都受限於水流、生命完全被人類左右生死的弱小金魚時，再對比影視中那位能肉身浮空、召喚風雨冰凍千里的魔王，會產生極度滑稽的割裂感。拿低等魚類去硬配高級智慧型男，系統必然當機。
-    </li>
-    <li>
-      <strong>❌ <code>Drop</code> 善財童子、龍女、木叉 —— 身份與常規阻礙：</strong><br>
-      <strong>善財童子（紅孩兒）</strong>長期鎖死在幼童形象，配對直接觸發道德報警邏輯；<strong>龍女</strong>為純女性 Data，在異性戀配對思路下優先排除；<strong>木叉（惠岸行者）</strong>身為李天王之子，其權限被天庭「神仙不能談戀愛」的古老禁令直接鎖死。
-    </li>
-    <li>
-      <strong>👑 唯獨繼承「殭屍進化論」的金毛犼（賽太歲）完美通過審計：</strong><br>
-      在華人圈骨灰級的民間常識中，金毛犼的修煉鏈條為<code>【殭屍 ──&gt; 飛殭 ──&gt; 魃 ──&gt; 犼】</code>。因為本源是人類死後屍變，其底層 Base Class 100% 繼承了人類的五官骨骼比例！因此牠在化為人形時，與東亞型男骨骼完全相容、絕不違反生物學，只需在人類基底上「外掛」因修煉、半獸人狀態下附帶的「金髮」與「神獸角」組件即可。
-    </li>
+    <li><strong>❌ <code>Drop</code> 黑熊精 —— 體積系統溢位 Bug：</strong>本體為橫向肌肉滿載的叢林巨獸，壓縮進精緻東亞型男 UI 易生視覺穿幫。</li>
+    <li><strong>❌ <code>Drop</code> 靈感大王 —— 低等物種穿幫：</strong>本體為弱小金魚，與能召喚風雨的魔王產生割裂感。</li>
+    <li><strong>❌ <code>Drop</code> 善財童子、龍女、木叉 —— 身份與常規阻礙：</strong>幼童形象、女性 Data 及天庭禁令皆不適用。</li>
+    <li><strong>👑 金毛犼（賽太歲）通過審計：</strong>民間修煉鏈條為<code>【殭屍 ──&gt; 飛殭 ──&gt; 魃 ──&gt; 犼】</code>，本源繼承人類五官骨骼比例，只需在人類基底上外掛「金髮」與「神獸角」組件即可。</li>
   </ul>
 
   <h3 id="8-4">4. 光譜維度的「防碰撞演算法（Collision Avoidance）」與金毛犼最佳解</h3>
-  <p>
-    基於這套美學潛規則，本網頁作者在利用 SuperGrok 生成觀音菩薩的坐騎<strong>「金毛犼（賽太歲）」</strong>擬人化劇場時，面對演算法可以隨意塗抹的無限色彩空間，冷酷地調用了<strong>「全域變數防污染（Global Namespace Scope Protection）」</strong>邏輯，進行了防撞車除錯：
-  </p>
   <ul>
-    <li>
-      <strong>❌ 排除「綠色/青色」UI：</strong> 雖然大數據庫中有極少數石雕將犼繪製成青綠色（如 <strong>金毛犼.jpg</strong> 所示），但<strong>「青色/綠色」毛髮在佛教坐騎 Namespace 中，早已被文殊菩薩的「青獅精」硬編碼（Hard-coded）固定</strong>。若賽太歲擬人化為綠髮，將引發嚴重的資源衝突（Resource Conflict）。
-    </li>
-    <li>
-      <strong>❌ 排除「紅色」UI：</strong> 紅毛不僅與其本名「金毛犼」發生字面上的 Type Mismatch。且<strong>「紅髮/火焰髮」的視覺特徵，在東亞二創矩陣中早已被觀音旗下的「紅孩兒（善財童子）」完全挪用與壟斷</strong>。外掛紅髮會直接破壞角色的獨立性。
-    </li>
-    <li>
-      <strong>👑 金髮 UI 的最優相容解（Optimal Match）：</strong> 翻開 Google 大數據圖資，不論是 Threads、搜狐或百度百科的傳統圖錄（如 <strong>金毛犼.jpg</strong> 與 <strong>金毛犼2.jpg</strong> 所示），觀音胯下那頭神獸高達 80% 以上皆鎖定在<strong>金黃色鬃毛</strong>。
-    </li>
+    <li><strong>❌ 排除「綠色/青色」UI：</strong>已被文殊菩薩的「青獅精」硬編碼固定。</li>
+    <li><strong>❌ 排除「紅色」UI：</strong>與本名衝突，且已被「紅孩兒」壟斷。</li>
+    <li><strong>👑 金髮 UI 的最優相容解：</strong>傳統圖錄中多數皆鎖定在<strong>金黃色鬃毛</strong>。</li>
   </ul>
 
   <p style="margin-top: 20px; color: #555;"><strong>▼ 傳統文獻大數據與當代二創圖資審計：</strong></p>
@@ -881,9 +1110,7 @@
   <img src="金毛犼2.jpg" alt="傳統文獻中的金毛犼圖資解構" width="435" height="941" style="border:5px red solid">
   <br><br>
 
-  <p style="margin-top: 20px; color: #555;"><strong>▼ 本網頁作者親自利用 SuperGrok 演算法編譯之「虛構完全解放」動態反差劇場（證物）：</strong><br>
-    <em>以下四部影片真實渲染了在充滿蓮花蓮葉、涼亭與月橋的深山家庭院中，身穿蕾絲聖衣的粉白東亞觀音，與外掛傲骨金髮、神獸角的爆發性腹肌型男金毛犼（賽太歲），打破宗教階級鋼印、手牽手漫步約會並溫柔調情的博弈過程。</em></p>
-
+  <p style="margin-top: 20px; color: #555;"><strong>▼ 作者利用 SuperGrok 演算法編譯之動態反差劇場（證物）：</strong></p>
   <video controls class="vertical-video" style="border:5px red solid"><source src="觀音與金毛犼.mp4" type="video/mp4"></video>
   <br>
   <video controls class="vertical-video" style="border:5px red solid"><source src="觀音與金毛犼2.mp4" type="video/mp4"></video>
@@ -893,33 +1120,24 @@
   <video controls class="vertical-video" style="border:5px red solid"><source src="觀音與金毛犼4.mp4" type="video/mp4"></video>
   <blockquote>
     <strong>次文化美學除錯結論（Code Merge）：</strong><br>
-    謝遜的金毛、敖丙的淡藍水族髮、殺生丸的白犬空靈銀絲，以及本網頁作者用 AI 搓出來的「東亞英俊骨骼 ＋ 傲骨金髮 ＋ 神獸角」的混血賽太歲。這些鐵證一致昭告天下：<strong>東亞人的身體與面孔，在虛擬與現實的世界線裡，從來都不是一張只能填上「黑毛黃皮」的劣質單色畫布。</strong> 在大自然演化的獨立突變與創作者想像力的完全解放下，東亞面孔有權利、更有能力流淌光譜上的任何一種斑斕色彩。
+    東亞人的身體與面孔，在虛擬與現實的世界線裡，從來都不是一張只能填上「黑毛黃皮」的劣質單色畫布。在大自然演化的獨立突變與創作者想像力的完全解放下，東亞面孔有權利、更有能力流淌光譜上的任何一種斑斕色彩。
   </blockquote>
 </div>
 
 <h2 id="conclusion">九、 結論：從矛盾中看清現實</h2>
 <div class="case">
   <p>
-    當我們審視《龍的傳人》中那句傳唱數十載的「黑眼睛、黑頭髮、黃皮膚」時，會發現它在真實生理光譜、大數據庫的深層權重，乃至於現代次文化的視覺編譯面前，早已全面破產。我們所看穿的是以下三個層面的系統性落差：
+    當我們審視《龍的傳人》中那句傳唱數十載的「黑眼睛、黑頭髮、黃皮膚」時，會發現它在真實生理光譜、兩岸三地與日本特攝演員的冷白肌實證、大數據庫的深層權重，乃至於現代次文化的視覺編譯面前，早已失去說服力。
   </p>
 
   <ul>
-    <li><strong>語言分類與二創 UI 的雙重架空：</strong><br>
-      教條式的「黃皮膚」公式，不僅抹煞了東亞人生理白皙的事實與北亞蒙古兒童獨立突變的金髮奇蹟，更連東亞自身傳承千年的文化圖騰都無法解釋。無論是跨越多緯度的中國對「膚如凝脂、面如冠玉」的執念，還是當代 AIGC 在無提示詞下 100% 吐出冷白仙人的大數據偏好；甚至是我們在潛意識裡，將原本黃褐肌膚的古印度男神觀音（高加索白人分支）強行漂白封裝為欺霜賽雪的東亞蕾絲美女 UI，並調用「殭屍進化論」骨骼架構收斂出傲骨金髮的賽太歲型男——這些都證明「黃皮膚」從未真正進入過東亞文明的審美內核。
-    </li>
-    <li><strong>體制破壁與美學自主的全面奪回：</strong><br>
-      從徹底打破東亞校園「逼迫天生棕髮染黑」那種缺乏生物學常識的窒息規訓，到許峰、加藤岳美在特攝鏡頭下的自然層次；從鬼塚英吉、櫻木花道在次文化中宣告反叛的漂染，再到現代舞台上自由駕馭全光譜色彩的亞洲偶像。正如本網頁作者利用防碰撞演算法（Collision Avoidance）為金毛犼精準過濾掉青獅精的綠、紅孩兒的紅，宣告「金髮型男 UI」的主控權——東亞人的外型、身體與 IP 改編自主權，早就跨越了近代西方人類學強加的權力金字塔與本地封閉體制的雙重鎖鏈，進化為一場高度自覺的「美學多選題」。
-    </li>
+    <li><strong>語言分類與二創 UI 的雙重架空：</strong>教條式的「黃皮膚」公式，抹煞了東亞人生理白皙的事實與北亞蒙古兒童獨立突變的金髮奇蹟，也無法解釋千年來「膚如凝脂、面如冠玉」的審美執念。</li>
+    <li><strong>體制破壁與美學自主的全面奪回：</strong>從打破校園「逼迫天生棕髮染黑」的窒息規訓，到特攝鏡頭下的自然層次與現代舞台上自由駕馭全光譜色彩的亞洲偶像——東亞人的外型自主權，早就進化為一場高度自覺的「美學多選題」。</li>
   </ul>
 
   <blockquote>
-    真正值得關注的，不是歷史話語或意識形態試圖閹割、定義你「是什麼顏色」或「該擁有什麼一成不變的標籤」，<br>
-    而是我們如何利用科學考據（還原印度原版 Data）、跨庫聯網（Merge 殭屍進化與西遊神怪）與當代 AIGC 科技（SuperGrok 雙向盲測、自適應排版工程），去主動拆解既有的偏見與政治鋼印。
+    真正值得關注的，不是歷史話語或意識形態試圖定義你「是什麼顏色」或「該擁有什麼一成不變的標籤」，而是我們如何利用科學考據與當代科技，去主動拆解既有的偏見與政治鋼印。
   </blockquote>
-  <p>
-    從《葉問 4》鏡頭下歐美反派古銅小麥肌與華人白皙打光的膚色反轉，到大數據矩陣中對觀音菩薩與金毛犼橫跨物種、性別與地緣的史詩級重構；從現實中萬中選一的蒙古突變金髮奇蹟，再到現代亞裔與動漫奇幻工業透過美學科技奪回的色彩主控權。<br>
-    我們在這個專案中所看到的從來不是矛盾，而是一場撕下《龍的傳人》狹隘色碼、重新奪回身體認同，並利用代碼、歷史文獻與想像力大聲宣告「我是誰」的終極視覺革命。
-  </p>
 </div>
 
 <ul id="messages"></ul>
