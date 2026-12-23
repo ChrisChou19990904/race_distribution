@@ -111,11 +111,11 @@
     }
     .toku-card img {
       width: 100%;
-      height: 260px;
-      object-fit: cover;
-      object-position: top;
+      height: auto;          /* 關鍵：解除固定高度，讓圖片依原比例完整顯示 */
+      object-fit: contain;   /* 關鍵：絕不裁切任何畫面邊緣 */
       margin: 0 auto 8px;
       border-radius: 4px;
+      display: block;
     }
     .toku-card p {
       font-size: 0.85em;
@@ -520,7 +520,39 @@
     <em>上方的插入影片為本網頁的作者在網路上輸入「Japanese Girl AI」、「Chinese Girl AI」、「Korean Girl AI」、「Asian Girl AI」後所出現的搜尋結果。儘管完全沒有加上「pale skin」、「white skin」等關鍵字，各位還是可以看到這些AI生成的東亞女性角色中，皮膚白皙的女性還是佔大多數，甚至在生成中國古裝風的美人時，系統預設吐出的也是欺霜賽雪的膚質。這證明了在東亞集體潛意識與演算法大數據中，白皙從未被「黃皮膚」標籤所取代。背景音樂分別為<a class="yt-link" href="https://www.youtube.com/shorts/yOkp6VOj_kY?feature=share" target="_blank">《戰鬥-通往勝利》</a>、<a class="yt-link" href="https://www.youtube.com/shorts/aY8gg1soR1Q?feature=share" target="_blank">《帝皇再臨》</a>，皆為本網頁的作者親自彈奏。
     </em>
   </p>
+  <hr style="border: 0; border-top: 1px dashed #ccc; margin: 28px 0;">
 
+  <h4 style="color: #333; margin-bottom: 10px;">【AI 盲測實證】中、日、韓古裝女性「零膚色提示詞」生成對照</h4>
+  <p>
+    以下三組 Grok 實測僅指定國籍（中國、日本、韓國）、古代服飾與構圖，<strong>完全未輸入任何關於膚色（如 white skin / pale skin）的關鍵字</strong>；然而演算法仍一致預設輸出極為白皙的膚質，再次印證東亞集體審美與大數據權重對「白皙」的強綁定：
+  </p>
+
+  <div class="toku-grid">
+    <div class="toku-card">
+      <img loading="lazy" src="ai_chinese_prompt.jpg" alt="Grok 中國古裝盲測提示詞">
+      <p>▲ 中國組（Prompt 截圖）：未指定膚色</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="ai_japanese_prompt.jpg" alt="Grok 日本古裝盲測提示詞">
+      <p>▲ 日本組（Prompt 截圖）：未指定膚色</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="ai_korean_prompt.jpg" alt="Grok 韓國古裝盲測提示詞">
+      <p>▲ 韓國組（Prompt 截圖）：未指定膚色</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="ai_chinese_result.jpg" alt="Grok 中國古裝生成結果">
+      <p>▲ 中國組（完整輸出）：預設冷白肌</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="ai_japanese_result.jpg" alt="Grok 日本古裝生成結果">
+      <p>▲ 日本組（完整輸出）：預設象牙白肌</p>
+    </div>
+    <div class="toku-card">
+      <img loading="lazy" src="ai_korean_result.jpg" alt="Grok 韓國古裝生成結果">
+      <p>▲ 韓國組（完整輸出）：預設粉白肌</p>
+    </div>
+  </div>
   <hr style="border: 0; border-top: 1px dashed #ccc; margin: 28px 0;">
 
   <h4 style="color: #333; margin-bottom: 10px;">【跨世代實證圖集】歷史科普短片與兩岸三地、日本特攝演員的冷白肌光譜</h4>
@@ -1099,18 +1131,42 @@
   </ul>
 
   <h3 id="8-3">3. 普陀山部下 Namespace 的排除法審計（Exclusive Filter）</h3>
+  <p>
+    然而，在為高貴白皙的觀音菩薩挑選二次創作的配對（CP）對象時，並非所有神怪角色都能無縫相容。本網頁作者站在生理生物學、骨骼動力學與文本權限的角度，對觀音旗下的部下節點進行了嚴密的條件過濾：
+  </p>
   <ul>
-    <li><strong>❌ <code>Drop</code> 黑熊精 —— 體積系統溢位 Bug：</strong>本體為橫向肌肉滿載的叢林巨獸，壓縮進精緻東亞型男 UI 易生視覺穿幫。</li>
-    <li><strong>❌ <code>Drop</code> 靈感大王 —— 低等物種穿幫：</strong>本體為弱小金魚，與能召喚風雨的魔王產生割裂感。</li>
-    <li><strong>❌ <code>Drop</code> 善財童子、龍女、木叉 —— 身份與常規阻礙：</strong>幼童形象、女性 Data 及天庭禁令皆不適用。</li>
-    <li><strong>👑 金毛犼（賽太歲）通過審計：</strong>民間修煉鏈條為<code>【殭屍 ──&gt; 飛殭 ──&gt; 魃 ──&gt; 犼】</code>，本源繼承人類五官骨骼比例，只需在人類基底上外掛「金髮」與「神獸角」組件即可。</li>
+    <li>
+      <strong>❌ <code>Drop</code> 黑熊精 —— 體積系統溢位 Bug：</strong><br>
+      黑熊精本體是直立接近兩公尺、橫向骨骼與肌肉滿載的叢林巨獸。若強行將數百公斤的「寬體黑熊 Data」壓縮封裝進流暢、精緻的東亞型男 UI 裡，在生理演化學上屬於嚴重的資料截斷（Data Truncation），化為人形必然粗笨橫肉。若保留黑毛特徵，更會演變成「精緻網紅臉搭配滿身剛毛」的視覺穿幫（UI Glitch）。
+    </li>
+    <li>
+      <strong>❌ <code>Drop</code> 靈感大王 —— 低等物種穿幫與「水族館滑稽悖論」：</strong><br>
+      靈感大王本體僅是低等硬骨魚類（金魚）。當我們親臨現代水族館，凝視魚缸裡那些連游動方向都受限於水流、生命完全被人類左右生死的弱小金魚時，再對比影視中那位能肉身浮空、召喚風雨冰凍千里的魔王，會產生極度滑稽的割裂感。拿低等魚類去硬配高級智慧型男，系統必然當機。
+    </li>
+    <li>
+      <strong>❌ <code>Drop</code> 善財童子、龍女、木叉 —— 身份與常規阻礙：</strong><br>
+      <strong>善財童子（紅孩兒）</strong>長期鎖死在幼童形象，配對直接觸發道德報警邏輯；<strong>龍女</strong>為純女性 Data，在異性戀配對思路下優先排除；<strong>木叉（惠岸行者）</strong>身為李天王之子，其權限被天庭「神仙不能談戀愛」的古老禁令直接鎖死。
+    </li>
+    <li>
+      <strong>👑 唯獨繼承「殭屍進化論」的金毛犼（賽太歲）完美通過審計：</strong><br>
+      在華人圈骨灰級的民間常識中，金毛犼的修煉鏈條為<code>【殭屍 ──&gt; 飛殭 ──&gt; 魃 ──&gt; 犼】</code>。因為本源是人類死後屍變，其底層 Base Class 100% 繼承了人類的五官骨骼比例！因此牠在化為人形時，與東亞型男骨骼完全相容、絕不違反生物學，只需在人類基底上「外掛」因修煉、半獸人狀態下附帶的「金髮」與「神獸角」組件即可。
+    </li>
   </ul>
 
   <h3 id="8-4">4. 光譜維度的「防碰撞演算法（Collision Avoidance）」與金毛犼最佳解</h3>
+  <p>
+    基於這套美學潛規則，本網頁作者在利用 SuperGrok 生成觀音菩薩的坐騎<strong>「金毛犼（賽太歲）」</strong>擬人化劇場時，面對演算法可以隨意塗抹的無限色彩空間，冷酷地調用了<strong>「全域變數防污染（Global Namespace Scope Protection）」</strong>邏輯，進行了防撞車除錯：
+  </p>
   <ul>
-    <li><strong>❌ 排除「綠色/青色」UI：</strong>已被文殊菩薩的「青獅精」硬編碼固定。</li>
-    <li><strong>❌ 排除「紅色」UI：</strong>與本名衝突，且已被「紅孩兒」壟斷。</li>
-    <li><strong>👑 金髮 UI 的最優相容解：</strong>傳統圖錄中多數皆鎖定在<strong>金黃色鬃毛</strong>。</li>
+    <li>
+      <strong>❌ 排除「綠色/青色」UI：</strong> 雖然大數據庫中有極少數石雕將犼繪製成青綠色（如 <strong>金毛犼.jpg</strong> 所示），但<strong>「青色/綠色」毛髮在佛教坐騎 Namespace 中，早已被文殊菩薩的「青獅精」硬編碼（Hard-coded）固定</strong>。若賽太歲擬人化為綠髮，將引發嚴重的資源衝突（Resource Conflict）。
+    </li>
+    <li>
+      <strong>❌ 排除「紅色」UI：</strong> 紅毛不僅與其本名「金毛犼」發生字面上的 Type Mismatch。且<strong>「紅髮/火焰髮」的視覺特徵，在東亞二創矩陣中早已被觀音旗下的「紅孩兒（善財童子）」完全挪用與壟斷</strong>。外掛紅髮會直接破壞角色的獨立性。
+    </li>
+    <li>
+      <strong>👑 金髮 UI 的最優相容解（Optimal Match）：</strong> 翻開 Google 大數據圖資，不論是 Threads、搜狐或百度百科的傳統圖錄（如 <strong>金毛犼.jpg</strong> 與 <strong>金毛犼2.jpg</strong> 所示），觀音胯下那頭神獸高達 80% 以上皆鎖定在<strong>金黃色鬃毛</strong>。
+    </li>
   </ul>
 
   <p style="margin-top: 20px; color: #555;"><strong>▼ 傳統文獻大數據與當代二創圖資審計：</strong></p>
@@ -1119,7 +1175,9 @@
   <img src="金毛犼2.jpg" alt="傳統文獻中的金毛犼圖資解構" width="435" height="941" style="border:5px red solid">
   <br><br>
 
-  <p style="margin-top: 20px; color: #555;"><strong>▼ 作者利用 SuperGrok 演算法編譯之動態反差劇場（證物）：</strong></p>
+  <p style="margin-top: 20px; color: #555;"><strong>▼ 本網頁作者親自利用 SuperGrok 演算法編譯之「虛構完全解放」動態反差劇場（證物）：</strong><br>
+    <em>以下四部影片真實渲染了在充滿蓮花蓮葉、涼亭與月橋的深山家庭院中，身穿蕾絲聖衣的粉白東亞觀音，與外掛傲骨金髮、神獸角的爆發性腹肌型男金毛犼（賽太歲），打破宗教階級鋼印、手牽手漫步約會並溫柔調情的博弈過程。</em></p>
+
   <video controls class="vertical-video" style="border:5px red solid"><source src="觀音與金毛犼.mp4" type="video/mp4"></video>
   <br>
   <video controls class="vertical-video" style="border:5px red solid"><source src="觀音與金毛犼2.mp4" type="video/mp4"></video>
@@ -1129,18 +1187,18 @@
   <video controls class="vertical-video" style="border:5px red solid"><source src="觀音與金毛犼4.mp4" type="video/mp4"></video>
   <blockquote>
     <strong>次文化美學除錯結論（Code Merge）：</strong><br>
-    東亞人的身體與面孔，在虛擬與現實的世界線裡，從來都不是一張只能填上「黑毛黃皮」的劣質單色畫布。在大自然演化的獨立突變與創作者想像力的完全解放下，東亞面孔有權利、更有能力流淌光譜上的任何一種斑斕色彩。
+    謝遜的金毛、敖丙的淡藍水族髮、殺生丸的白犬空靈銀絲，以及本網頁作者用 AI 搓出來的「東亞英俊骨骼 ＋ 傲骨金髮 ＋ 神獸角」的混血賽太歲。這些鐵證一致昭告天下：<strong>東亞人的身體與面孔，在虛擬與現實的世界線裡，從來都不是一張只能填上「黑毛黃皮」的劣質單色畫布。</strong> 在大自然演化的獨立突變與創作者想像力的完全解放下，東亞面孔有權利、更有能力流淌光譜上的任何一種斑斕色彩。
   </blockquote>
 </div>
 
 <h2 id="conclusion">九、 結論：從矛盾中看清現實</h2>
 <div class="case">
   <p>
-    當我們審視《龍的傳人》中那句傳唱數十載的「黑眼睛、黑頭髮、黃皮膚」時，會發現它在真實生理光譜、兩岸三地與日本特攝演員的冷白肌實證、大數據庫的深層權重，乃至於現代次文化的視覺編譯面前，早已失去說服力。
+    當我們審視《龍的傳人》中那句傳唱數十載的「黑眼睛、黑頭髮、黃皮膚」時，會發現它在真實生理光譜、兩岸三地與日本特攝演員的冷白肌實證、中／日／韓古裝的「零膚色提示詞」AI 盲測，乃至於現代次文化的視覺編譯面前，早已失去說服力。
   </p>
 
   <ul>
-    <li><strong>語言分類與二創 UI 的雙重架空：</strong>教條式的「黃皮膚」公式，抹煞了東亞人生理白皙的事實與北亞蒙古兒童獨立突變的金髮奇蹟，也無法解釋千年來「膚如凝脂、面如冠玉」的審美執念。</li>
+    <li><strong>語言分類與二創 UI 的雙重架空：</strong>教條式的「黃皮膚」公式，抹煞了東亞人生理白皙的事實與北亞蒙古兒童獨立突變的金髮奇蹟，也無法解釋千年來「膚如凝脂、面如冠玉」的審美執念；就連在未指定膚色的 AI 盲測與「觀音 × 金毛犼」的防碰撞二創中，大數據與創作者仍一致偏向白皙膚質與自由解耦的斑斕色彩。</li>
     <li><strong>體制破壁與美學自主的全面奪回：</strong>從打破校園「逼迫天生棕髮染黑」的窒息規訓，到特攝鏡頭下的自然層次與現代舞台上自由駕馭全光譜色彩的亞洲偶像——東亞人的外型自主權，早就進化為一場高度自覺的「美學多選題」。</li>
   </ul>
 
